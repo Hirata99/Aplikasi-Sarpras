@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\Admin\ComplaintController as AdminComplaintController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\PenilaianController;
 use App\Http\Controllers\BullyingReportController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\ProfileController;
@@ -14,6 +15,7 @@ Route::view('/', 'public.home')->name('home');
 Route::view('/tentang', 'public.about')->name('about');
 Route::view('/kontak', 'public.contact')->name('contact');
 Route::view('/faq', 'public.faq')->name('faq');
+// 1. Route untuk menampilkan halaman Penilaian
 
 // === Alur Anonim (Bullying) ===
 Route::get('/lapor-bullying', [BullyingReportController::class, 'create'])->name('bullying.create');
