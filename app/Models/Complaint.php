@@ -19,6 +19,7 @@ class Complaint extends Model
         'photo',
         'status',
         'admin_response',
+        'response_photo',
         'responded_at',
     ];
 

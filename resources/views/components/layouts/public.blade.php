@@ -59,7 +59,12 @@
                     <a href="{{ route('home') }}" class="px-5 py-2.5 rounded-xl transition-all duration-200 {{ request()->routeIs('home') ? 'bg-white text-indigo-600 shadow-sm font-bold' : 'hover:text-slate-900 hover:bg-slate-200/60' }}">
                         Beranda
                     </a>
-                    <a href="{{ route('about') }}" class="px-5 py-2.5 rounded-xl transition-all duration-200 {{ request()->routeIs('about') ? 'bg-white text-indigo-600 shadow-sm font-bold' : 'hover:text-slate-900 hover:bg-slate-200/60' }}">
+                    
+                    <a href="{{ route('public.stats') }}" class="px-3.5 py-1.5 rounded-lg transition-all {{ request()->routeIs('public.stats') ? 'bg-white text-indigo-600 shadow-xs' : 'hover:text-slate-900' }}">
+                        Statistik & Saran
+                    </a>
+
+                    <a href="{{ route('about') }}" class="px-3.5 py-1.5 rounded-lg transition-all {{ request()->routeIs('about') ? 'bg-white text-indigo-600 shadow-xs' : 'hover:text-slate-900' }}">
                         Tentang
                     </a>
                     <a href="{{ route('contact') }}" class="px-5 py-2.5 rounded-xl transition-all duration-200 {{ request()->routeIs('contact') ? 'bg-white text-indigo-600 shadow-sm font-bold' : 'hover:text-slate-900 hover:bg-slate-200/60' }}">
@@ -128,7 +133,12 @@
                 <a href="{{ route('home') }}" class="block px-4 py-3 rounded-xl text-base font-bold {{ request()->routeIs('home') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-700 hover:bg-slate-50' }}">
                     Beranda
                 </a>
-                <a href="{{ route('about') }}" class="block px-4 py-3 rounded-xl text-base font-bold {{ request()->routeIs('about') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-700 hover:bg-slate-50' }}">
+
+                <a href="{{ route('public.stats') }}" class="block px-3 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('public.stats') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600 hover:bg-slate-50' }}">
+                    Statistik & Saran
+                </a>
+
+                <a href="{{ route('about') }}" class="block px-3 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('about') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600 hover:bg-slate-50' }}">
                     Tentang
                 </a>
                 <a href="{{ route('contact') }}" class="block px-4 py-3 rounded-xl text-base font-bold {{ request()->routeIs('contact') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-700 hover:bg-slate-50' }}">

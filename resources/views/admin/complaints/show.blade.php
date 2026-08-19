@@ -1,4 +1,3 @@
-{{-- resources/views/admin/complaints/show.blade.php --}}
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
@@ -39,7 +38,7 @@
 
     <div class="py-10 max-w-3xl mx-auto px-4 sm:px-6">
         
-        <!-- MAIN CARD DENGAN SHADOW YANG LEBIH TEBAL DAN JELAS -->
+        <!-- MAIN CARD -->
         <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-2xl shadow-slate-300/60 space-y-6">
             
             <!-- INFORMASI PELAPOR & METADATA -->
@@ -60,27 +59,29 @@
                 </div>
             </div>
 
-            <!-- JUDUL & DESKRIPSI -->
+            <!-- JUDUL & DESKRIPSI PELAPOR -->
             <div class="space-y-2">
                 <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Judul Pengaduan</p>
                 <h3 class="text-xl font-extrabold text-slate-900 leading-snug">{{ $complaint->title }}</h3>
             </div>
 
             <div class="space-y-2">
-                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Deskripsi Lengkap</p>
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Deskripsi Lengkap Pelapor</p>
                 <div class="p-4 bg-slate-50/50 rounded-2xl border border-slate-200/60 text-slate-700 text-sm leading-relaxed whitespace-pre-line">
                     {{ $complaint->description }}
                 </div>
             </div>
 
-            <!-- FOTO BUKTI DENGAN SHADOW -->
+            <!-- FOTO BUKTI DARI USER -->
             @if ($complaint->photo)
                 <div class="space-y-2 pt-2">
-                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Bukti Foto / Lampiran</p>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Foto Masalah / Kendala Dari Pelapor</p>
                     <div class="relative group inline-block">
-                        <img src="{{ Storage::url($complaint->photo) }}" 
-                             alt="Foto Pengaduan" 
-                             class="max-w-xs sm:max-w-sm rounded-2xl border border-slate-200 shadow-md shadow-slate-200 hover:shadow-lg transition-all duration-200 object-cover">
+                        <a href="{{ Storage::url($complaint->photo) }}" target="_blank">
+                            <img src="{{ Storage::url($complaint->photo) }}" 
+                                 alt="Foto Pengaduan User" 
+                                 class="max-w-xs sm:max-w-sm rounded-2xl border border-slate-200 shadow-md shadow-slate-200 hover:shadow-lg transition-all duration-200 object-cover">
+                        </a>
                     </div>
                 </div>
             @endif
@@ -100,8 +101,8 @@
                 </div>
             @endif
 
-            <!-- FORM UPDATE STATUS DENGAN ELEVASI CARD -->
-            <form method="POST" action="{{ route('admin.pengaduan.status', $complaint) }}" 
+            <!-- FORM UPDATE STATUS & UPLOAD BUKTI PERBAIKAN -->
+            <form method="POST" action="{{ route('admin.pengaduan.status', $complaint) }}" enctype="multipart/form-data" 
                   class="pt-6 border-t border-slate-200/80 space-y-5">
                 @csrf
                 @method('PATCH')
@@ -132,12 +133,56 @@
                             <span class="text-[11px] font-normal text-slate-500">(Wajib diisi jika Selesai / Ditolak)</span>
                         </label>
                         <textarea name="admin_response" id="admin_response" rows="4"
-                                  placeholder="Tuliskan alasan atau tindak lanjut yang telah dilakukan..."
+                                  placeholder="Contoh: Papan tulis rusak telah diganti dengan yang baru..."
                                   class="w-full text-sm rounded-xl border-slate-300 bg-white shadow-xs focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all placeholder:text-slate-400 p-3">{{ old('admin_response', $complaint->admin_response) }}</textarea>
+                    </div>
+
+                    <!-- Upload Foto Tanggapan / Bukti Perbaikan -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">
+                            Unggah Foto Bukti Penanganan / Perbaikan (Opsional)
+                        </label>
+                        
+                        <!-- Menampilkan Foto Lama Jika Ada -->
+                        @php
+                            $adminPhoto = $complaint->response_photo ?? $complaint->admin_photo ?? null;
+                        @endphp
+                        @if ($adminPhoto)
+                            <div class="mb-3 p-3 bg-white rounded-xl border border-indigo-100">
+                                <p class="text-[11px] font-semibold text-slate-500 mb-2">Foto Tanggapan Saat Ini:</p>
+                                <a href="{{ Storage::url($adminPhoto) }}" target="_blank">
+                                    <img src="{{ Storage::url($adminPhoto) }}" class="max-h-36 rounded-lg border object-cover">
+                                </a>
+                            </div>
+                        @endif
+
+                        <!-- Dropzone Upload Input -->
+                        <div class="relative flex items-center justify-center w-full">
+                            <label for="response_photo" class="relative flex flex-col items-center justify-center w-full min-h-[8rem] border-2 border-indigo-200 border-dashed rounded-xl cursor-pointer bg-white hover:bg-indigo-50/50 hover:border-indigo-400 transition overflow-hidden p-4 group">
+                                
+                                <!-- Placeholder Awal -->
+                                <div id="admin-upload-placeholder" class="flex flex-col items-center justify-center text-center">
+                                    <svg class="w-6 h-6 mb-1 text-indigo-500 group-hover:scale-110 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <p class="text-xs text-slate-600 font-medium"><span class="font-bold text-indigo-600">Klik untuk unggah foto hasil perbaikan</span></p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">PNG, JPG, JPEG (Maks. 2MB)</p>
+                                </div>
+
+                                <!-- Instant Preview Container -->
+                                <div id="admin-preview-container" class="hidden flex-col items-center justify-center w-full">
+                                    <img id="admin-preview-image" src="#" alt="Preview Foto Admin" class="max-h-40 rounded-lg object-contain border border-slate-200 mb-2">
+                                    <span id="admin-file-name" class="text-xs font-semibold text-slate-700 truncate max-w-xs"></span>
+                                    <span class="text-[10px] text-indigo-600 font-bold mt-1">Klik untuk mengganti foto</span>
+                                </div>
+
+                                <input id="response_photo" type="file" name="response_photo" accept="image/*" class="hidden" onchange="previewAdminImage(event)" />
+                            </label>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Action Button dengan Shadow Aksen -->
+                <!-- Action Button -->
                 <div class="flex items-center justify-between pt-2">
                     <a href="{{ route('admin.dashboard') }}" 
                        class="inline-flex items-center text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors">
@@ -154,4 +199,30 @@
 
         </div>
     </div>
+
+    <!-- JavaScript Preview Foto Admin -->
+    <script>
+        function previewAdminImage(event) {
+            const input = event.target;
+            const placeholder = document.getElementById('admin-upload-placeholder');
+            const previewContainer = document.getElementById('admin-preview-container');
+            const previewImage = document.getElementById('admin-preview-image');
+            const fileName = document.getElementById('admin-file-name');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    fileName.textContent = input.files[0].name;
+                    
+                    placeholder.classList.add('hidden');
+                    previewContainer.classList.remove('hidden');
+                    previewContainer.classList.add('flex');
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
 </x-app-layout>

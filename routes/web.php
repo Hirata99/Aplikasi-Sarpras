@@ -8,6 +8,7 @@ use App\Http\Controllers\BullyingReportController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PublicStatsController;
 use Illuminate\Support\Facades\Route;
 
 // === Halaman Publik ===
@@ -16,6 +17,12 @@ Route::view('/tentang', 'public.about')->name('about');
 Route::view('/kontak', 'public.contact')->name('contact');
 Route::view('/faq', 'public.faq')->name('faq');
 // 1. Route untuk menampilkan halaman Penilaian
+
+// Route untuk Menampilkan Halaman Statistik & Kotak Saran
+Route::get('/statistik', [PublicStatsController::class, 'index'])->name('public.stats');
+
+// Route untuk Memproses Form Saran & Rating
+Route::post('/feedback', [PublicStatsController::class, 'storeFeedback'])->name('feedback.store');
 
 // === Alur Anonim (Bullying) ===
 Route::get('/lapor-bullying', [BullyingReportController::class, 'create'])->name('bullying.create');
