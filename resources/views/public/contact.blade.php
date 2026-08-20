@@ -21,7 +21,7 @@
             </p>
         </div>
 
-        <div class="max-w-5xl mx-auto p-6 bg-gradient-to-r from-rose-500 via-rose-600 to-pink-600 rounded-3xl shadow-xl shadow-rose-500/15 text-white flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <!-- <div class="max-w-5xl mx-auto p-6 bg-gradient-to-r from-rose-500 via-rose-600 to-pink-600 rounded-3xl shadow-xl shadow-rose-500/15 text-white flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
             <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
             
             <div class="flex items-center gap-4 z-10">
@@ -42,7 +42,7 @@
                 <span>Lapor Sekarang (Anonim)</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </a>
-        </div>
+        </div> -->
 
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
 
@@ -115,7 +115,7 @@
 
         </div>
 
-        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
+        <!-- <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
             
             <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
                 <div>
@@ -187,7 +187,7 @@
                     </div>
                 </div>
 
-            </div>
+            </div> -->
 
         </div>
 

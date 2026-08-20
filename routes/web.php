@@ -1,5 +1,4 @@
 <?php
-// routes/web.php
 
 use App\Http\Controllers\Admin\ComplaintController as AdminComplaintController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -16,7 +15,6 @@ Route::view('/', 'public.home')->name('home');
 Route::view('/tentang', 'public.about')->name('about');
 Route::view('/kontak', 'public.contact')->name('contact');
 Route::view('/faq', 'public.faq')->name('faq');
-// 1. Route untuk menampilkan halaman Penilaian
 
 // Route untuk Menampilkan Halaman Statistik & Kotak Saran
 Route::get('/statistik', [PublicStatsController::class, 'index'])->name('public.stats');
@@ -30,7 +28,7 @@ Route::post('/lapor-bullying', [BullyingReportController::class, 'store'])->name
 
 // === Dashboard User (Breeze default) ===
 Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware(['auth']) // 'verified' masih saya lepas untuk mode dev, tinggal tambah lagi nanti
+    ->middleware(['auth'])
     ->name('dashboard');
 
 // === User: Pengaduan (perlu login) ===
@@ -49,6 +47,11 @@ Route::middleware('auth')->group(function () {
 // === Admin (perlu login + role admin) ===
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    
+    // Route Export Pengaduan (Di dalam group Admin agar diproses oleh AdminComplaintController)
+    Route::get('/pengaduan/export/pdf', [AdminComplaintController::class, 'exportPdf'])->name('pengaduan.export.pdf');
+    Route::get('/pengaduan/export/excel', [AdminComplaintController::class, 'exportExcel'])->name('pengaduan.export.excel');
+    
     Route::get('/pengaduan/{pengaduan}', [AdminComplaintController::class, 'show'])->name('pengaduan.show');
     Route::patch('/pengaduan/{pengaduan}/status', [AdminComplaintController::class, 'updateStatus'])->name('pengaduan.status');
 });
